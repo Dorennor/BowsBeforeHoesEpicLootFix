@@ -19,6 +19,18 @@ Epic Loot's `GetMagicEquipment` now reads that same list itself (keeping only ma
 
 It does nothing when the method exists again in Epic Loot, or when `[General] Enabled = false`.
 
+## What else is covered (Epic Loot 0.16.4)
+
+Epic Loot 0.16.4 ships its own `EpicLoot.Compatibility.BowsBeforeHoesCompat`: it shows Epic Loot's tooltip on quivers
+with BowsBeforeHoes' "open quiver" line, routes the socket shortcut to shard slots and Use to the quiver, and keeps
+bare Use from opening sockets on quivers. So BowsBeforeHoes' own socket hint patch is not needed; it still cannot
+attach (`EpicLoot.MagicTooltipPatches` moved to `EpicLoot.TooltipGatherer`), and the warning
+`AccessTools.TypeByName: Could not find type named EpicLoot.MagicTooltipPatches` is harmless. Restoring it would
+show the "open quiver" line twice.
+
+Epic Loot does not make quivers enchantable by itself: that is BowsBeforeHoes' `CanBeMagicItem` patch, which applies
+again because of this fix. Fix + Epic Loot 0.16.4 = full BowsBeforeHoes / Epic Loot functionality.
+
 ## Build
 
 `package.ps1` builds (Release, code-style analyzers on) and packs `D:\Downloads\BowsBeforeHoesEpicLootFix-<version>.zip`
