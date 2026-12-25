@@ -6,6 +6,8 @@
     <RootNamespace>BowsBeforeHoesEpicLootFix</RootNamespace>
     <Version>1.0.0</Version>
     <Authors>Volodymyr Rud</Authors>
+    <Description>Fixes BowsBeforeHoes 2.0.2's Epic Loot compatibility with Epic Loot 0.16.x.</Description>
+    <RepositoryUrl>https://github.com/Dorennor/BowsBeforeHoesEpicLootFix</RepositoryUrl>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -13,9 +15,10 @@
     <DebugType>none</DebugType>
   </PropertyGroup>
 
-  <!-- Override on the command line if the game moves: dotnet build -p:GameDir="..." -->
+  <!-- Valheim folder with BepInEx installed: -p:GameDir="...", or the VALHEIM_DIR environment variable, else Steam's default path. -->
   <PropertyGroup>
-    <GameDir Condition="'$(GameDir)' == ''">E:\Games\SteamLibrary\steamapps\common\Valheim</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(VALHEIM_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Valheim</GameDir>
     <BepInExCore>$(GameDir)\BepInEx\core</BepInExCore>
     <ManagedDir>$(GameDir)\valheim_Data\Managed</ManagedDir>
   </PropertyGroup>
